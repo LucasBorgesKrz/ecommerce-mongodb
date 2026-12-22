@@ -68,7 +68,7 @@ No **Referencing** (referenciar), o documento guarda apenas o **`_id` de um docu
 **Quando usar cada um em um e-commerce:**
 
 - **Embedding:** `fabricante`, `variacoes` e `tags` dentro do produto, pois são dados descritivos que sempre acompanham o produto e raramente mudam.
-- **Referencing:** os **pedidos**. Um pedido deve guardar o `cliente_id` e os `produto_id`, em vez de copiar todos os dados do cliente e do produto. Assim, se o cliente mudar de endereço ou o produto mudar de preço, a informação não fica desatualizada ou duplicada. O mesmo vale para as **avaliações** de um produto: elas ficam em outra coleção, porque podem crescer sem limite.
+- **Referencing:** os **pedidos**. Um pedido deve guardar o `cliente_id` e os `produto_id`, em vez de copiar todos os dados do cliente e do produto, junto com o preço unitário pago em cada item. Assim os dados cadastrais não ficam duplicados, e uma mudança de preço não altera o histórico das compras. O mesmo vale para as **avaliações** de um produto: elas ficam em outra coleção, porque podem crescer sem limite.
 
 **Cuidado com o limite de tamanho:** cada documento do MongoDB pode ter no máximo **16 MB**. Por isso, arrays que crescem indefinidamente (como milhares de avaliações dentro de um único produto) não devem ser incorporados. Nesse caso, referenciar é o caminho mais seguro.
 
